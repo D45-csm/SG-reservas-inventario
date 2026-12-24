@@ -47,6 +47,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'usuarios',
+    'inventario',
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -116,9 +118,6 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'static'
-STATICFILES_DIRS = [
-    BASE_DIR / 'static',  # carpeta global de static
-]
 
 #Media files
 MEDIA_URL = '/media/'
@@ -126,6 +125,10 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
+
+#Autentication and login url
+
+AUTH_USER_MODEL = 'tu_app.Usuario'
 
 MAILERS = {
     'default': {
