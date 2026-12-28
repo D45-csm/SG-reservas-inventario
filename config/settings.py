@@ -37,6 +37,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'APPS.usuarios',
+    'APPS.inventario',
 ]
 
 MIDDLEWARE = [
@@ -47,8 +49,6 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'usuarios',
-    'inventario',
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -128,7 +128,7 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 #Autentication and login url
 
-AUTH_USER_MODEL = 'tu_app.Usuario'
+AUTH_USER_MODEL = 'usuarios.Usuario'
 
 MAILERS = {
     'default': {
