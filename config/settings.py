@@ -127,7 +127,9 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
 #Autentication and login url
-
+LOGIN_URL = 'login'
+LOGOUT_REDIRECT_URL = 'inicio'
+LOGIN_REDIRECT_URL = 'inicio'
 AUTH_USER_MODEL = 'usuarios.Usuario'
 
 MAILERS = {
