@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Estilos personalizados para acentos pastel -->
+    <link rel="stylesheet" href="login.css">
+</head>
+<body class="bg-white">
+
+    <main class="container d-flex align-items-center justify-content-center min-vh-100 py-4">
+        <div class="card login-card border-0 shadow-sm rounded-4 overflow-hidden w-100">
+            <div class="accent-bar"></div>
+
+            <div class="card-body p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <div class="brand-badge mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle">
+                        🧁
+                    </div>
+                    <a href="{% url 'inicio' %}"> <- volver al inicio</a>
+                    <h1 class="h4 fw-bold text-dark mb-1">Bienvenido de nuevo</h1>
+                    <p class="text-secondary small mb-0">Ingresa tus datos para continuar</p>
+                </div>
+
+                <form method="POST" action="{% url 'login' %}">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label for="{{form.username.id_for_label}}" class="form-label fw-semibold small text-dark">
+                            Nombre de usuario
+                        </label>
+                        <input
+                            type="text"
+                            class="form-control form-control-lg fs-6 rounded-3"
+                            id="{{form.username.id_for_label}}"
+                            name="{{form.username.html_name}}"
+                            value="{{form.username.value|default_if_none:''}}"
+                            placeholder="Ej. dulcedaniel"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="{{form.password.id_for_label}}" class="form-label fw-semibold small text-dark">
+                            Contraseña
+                        </label>
+                        <input
+                            type="password"
+                            class="form-control form-control-lg fs-6 rounded-3"
+                            id="{{form.password.id_for_label}}"
+                            name="{{form.password.html_name}}"
+                            placeholder="••••••••"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-pastel btn-lg fs-6 fw-semibold rounded-3">
+                            Iniciar sesión
+                        </button>
+                    </div>
+                </form>
+
+                <p class="text-center text-secondary small mt-4 mb-0">
+                    ¿Aún no tienes cuenta?
+                    <a href="#" class="link-pastel fw-semibold text-decoration-none">Regístrate aquí</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
