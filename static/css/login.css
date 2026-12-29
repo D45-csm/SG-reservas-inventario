@@ -1,0 +1,44 @@
+.login-card {
+    max-width: 410px;
+    border: 1px solid #ece8f5 !important;
+}
+
+.accent-bar {
+    height: 6px;
+    background: linear-gradient(90deg, #f8b4c4, #fceca8, #b8e0f6, #cbb6f8);
+}
+
+.brand-badge {
+    width: 56px;
+    height: 56px;
+    font-size: 1.6rem;
+    background-color: #fcfbfe;
+    border: 2px solid #f8b4c4;
+}
+
+.form-control:focus {
+    border-color: #cbb6f8;
+    box-shadow: 0 0 0 0.25rem rgba(203, 182, 248, 0.28);
+}
+
+.btn-pastel {
+    background-color: #f8b4c4;
+    border-color: #f8b4c4;
+    color: #2e2a3b;
+}
+
+.btn-pastel:hover,
+.btn-pastel:focus {
+    background-color: #f49cb1;
+    border-color: #f49cb1;
+    color: #2e2a3b;
+}
+
+.link-pastel {
+    color: #8f6ad6;
+}
+
+.link-pastel:hover {
+    color: #744ec2;
+    text-decoration: underline !important;
+}
