@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login, logout
-from .forms import LoginForm
+from .forms import LoginForm, UsuarioForm
 # Create your views here.
 def login_view(request):
     if request.method == 'POST':
@@ -19,3 +19,19 @@ def login_view(request):
 def logout_view(request):
     logout(request)
     return redirect('inicio')
+
+def registrar_usuario(request):
+    if request.method == 'POST':
+        form= UsuarioForm(request.POST)
+        if form.is_valid():
+            usuario= form.save()
+            login(request, usuario)
+            return redirect('inicio')
+    else:
+        form= UsuarioForm()
+
+    context= {
+        'form' : form
+    }
+
+    return render(request, 'registro.html', context)
